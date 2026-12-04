@@ -3,15 +3,15 @@
   <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
     
-        <title>KYKY5435's Website</title>
+        <title>FlavorLess</title>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
         <script src="https://kyky5435.github.io/basis.js"></script>
-        <script src="https://kyky5435.github.io//image_slideshow.js"></script>
     </head>
   <body>
-  <h1><i>KYKY5435</i></h1>
-  <model-viewer id="minecraft-model"
+      <h1><i>KYKY5435</i></h1>
+      <h2>Existing somewhere on Earth</h2>
+      <model-viewer id="minecraft-model"
             src="https://kyky5435.github.io/MC/Skin/model.gltf" 
             alt="A 3D interactive model" 
             ar 
@@ -19,8 +19,8 @@
             auto-rotate 
             interaction-prompt="none"
             shadow-intensity="1">
-        </model-viewer>
-
+      </model-viewer>
+      
     <script>
             const minecraftModel = document.querySelector('#minecraft-model');
             minecraftModel.addEventListener('load', async () => {
@@ -31,13 +31,13 @@
                 const today = new Date();
                 const month = today.getMonth(); // 0 = January, 11 = December
                 const date = today.getDate();
-                let defaultTexture = "MC/Skin/skin.png";
+                let defaultTexture = "https://kyky5435.github.io/MC/Skin/skin.png";
     
                 if (month == 9) {
-                    defaultTexture = "MC/Skin/halloween.png"; // October 31st
+                    defaultTexture = "https://kyky5435.github.io/MC/Skin/halloween.png"; // October 31st
                 } 
                 if (month == 11) {
-                    defaultTexture = "MC/Skin/christmas.png";
+                    defaultTexture = "https://kyky5435.github.io/MC/Skin/christmas.png";
                 }
                 const material0 = minecraftModel.model.materials[0]; 
                 const material1 = minecraftModel.model.materials[1]; 
@@ -53,5 +53,19 @@
                 material1.pbrMetallicRoughness.baseColorTexture.setTexture(newTexture);
             });
         </script>
+      
+      <ul>
+          <li>List 1</li>
+          <li>List 2</li>
+          <li>List IDK</li>
+          <li><h3>Stuff I do:</h3></li>
+          <li><ul>
+              <li>C++ (or C) <img height=100 src="https://static2.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/8a/cc/wrhezcvb8K06ERGtxqfq.gif"/></li>
+              <li>Python :) <img height=200 src="https://static2.klipy.com/ii/9294a2e836d178ddc22430dd7765727e/90/26/wFRb90uxMElMZVQF1o1.gif"/></li>
+              <li>JavaScript <img height=100 src="https://static2.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/f6/a9/k0az46sSsRgp5KeZB.gif"/></li>
+              <li>Java <img height=100 src="https://static2.klipy.com/ii/a8ada81afc59159ea5c8927feffa2e31/59/75/Lb7GGPTufjcvCmDyj.gif"/></li>
+              <li>Html (and CSS maybe idk) <iframe loading="lazy" src="https://kyky5435.github.io/FlavorlessProject/"/></li>
+          </ul></li>
+      </ul>
   </body>
 </html>
