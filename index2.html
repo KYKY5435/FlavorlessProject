@@ -1,0 +1,144 @@
+<html>
+
+  <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+        <title>FlavorLess</title>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
+        <script src="https://kyky5435.github.io/basis.js"></script>
+      <style>
+          body {
+              background: linear-gradient(-135deg, #f00, #00f);
+                box-sizing: border-box;
+
+          }
+          * {
+              font-family: "Arial";
+              padding-bottom: 5px;
+              background: #00000050;
+              color: white;
+              width: auto;
+              border-style: solid;
+              border-color:#000 #555 #000 #555;
+          }
+
+          * {
+  --start-x: -100vw;
+  --start-y: 0px;
+                --start-x: random(-100vw, 100vw);
+  --start-y: random(-100vh, 100vh);
+  animation: flyIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+*:nth-child(2n) {
+  --start-x: 100vw;
+  --start-y: -50vh;
+      --start-x: random(-100vw, 100vw);
+  --start-y: random(-100vh, 100vh);
+}
+
+*:nth-child(3n) {
+  --start-x: -40vw;
+  --start-y: 100vh;
+      --start-x: random(-100vw, 100vw);
+  --start-y: random(-100vh, 100vh);
+}
+
+*:nth-child(4n+1) {
+  --start-x: 60vw;
+  --start-y: 80vh;
+      --start-x: random(-100vw, 100vw);
+  --start-y: random(-100vh, 100vh);
+}
+
+*:nth-child(5n) {
+  --start-x: 0vw;
+  --start-y: -100vh;
+      --start-x: random(-100vw, 100vw);
+  --start-y: random(-100vh, 100vh);
+}
+
+@keyframes flyIn {
+  from {
+    opacity: 0;
+    transform: translate(var(--start-x), var(--start-y)) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+      </style>
+  </head>
+  <body>
+      <h1><i>KYKY5435</i></h1>
+  <marquee direction="down" behavior="alternate" class="outlined" width="550" height="200">
+  <h2 style="margin: 0;">Existing somewhere on Earth</h2>
+</marquee>
+      <model-viewer id="minecraft-model"
+            src="https://kyky5435.github.io/MC/Skin/model.gltf" 
+            alt="A 3D interactive model" 
+            ar 
+            camera-controls 
+            auto-rotate 
+            interaction-prompt="none"
+            shadow-intensity="1">
+      </model-viewer>
+      
+    <script>
+            const minecraftModel = document.querySelector('#minecraft-model');
+            minecraftModel.addEventListener('load', async () => {
+                console.log('Available animations:', minecraftModel.availableAnimations);
+                minecraftModel.appendAnimation("board");
+                minecraftModel.appendAnimation("tilt");
+                //time based skins
+                const today = new Date();
+                const month = today.getMonth(); // 0 = January, 11 = December
+                const date = today.getDate();
+                let defaultTexture = "https://kyky5435.github.io/MC/Skin/skin.png";
+    
+                if (month == 9) {
+                    defaultTexture = "https://kyky5435.github.io/MC/Skin/halloween.png"; // October 31st
+                } 
+                if (month == 11) {
+                    defaultTexture = "https://kyky5435.github.io/MC/Skin/christmas.png";
+                }
+                const material0 = minecraftModel.model.materials[0]; 
+                const material1 = minecraftModel.model.materials[1]; 
+                const newTexture = await minecraftModel.createTexture(defaultTexture);
+
+                newTexture.sampler.setMagFilter(9728);
+                newTexture.sampler.setMinFilter(9728);
+
+                newTexture.sampler.setWrapS(33071)
+                newTexture.sampler.setWrapT(33071)
+
+                material0.pbrMetallicRoughness.baseColorTexture.setTexture(newTexture);
+                material1.pbrMetallicRoughness.baseColorTexture.setTexture(newTexture);
+            });
+        document.addEventListener('mousemove', (e) => {
+  const xPercent = Math.round((e.clientX / window.innerWidth) * 1000);
+  const yPercent = Math.round((e.clientY / window.innerHeight) * 1000);
+
+  document.body.style.background = `radial-gradient(circle at ${xPercent}% ${yPercent}%, #ff7e5f, #feb47b)`;
+});
+        </script>
+      
+      
+      <ul>
+          <li>List 1</li>
+          <li>List 2</li>
+          <li>List IDK</li>
+          <li><h3>Stuff I do:</h3></li>
+          <li><ul>
+              <li>C++ (or C) <img height=100 src="https://static2.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/8a/cc/wrhezcvb8K06ERGtxqfq.gif"/></li>
+              <li>Python :) <img height=200 src="https://static2.klipy.com/ii/9294a2e836d178ddc22430dd7765727e/90/26/wFRb90uxMElMZVQF1o1.gif"/></li>
+              <li>JavaScript <img height=100 src="https://static2.klipy.com/ii/4e7bea9f7a3371424e6c16ebc93252fe/f6/a9/k0az46sSsRgp5KeZB.gif"/></li>
+              <li>Java <img height=100 src="https://static2.klipy.com/ii/a8ada81afc59159ea5c8927feffa2e31/59/75/Lb7GGPTufjcvCmDyj.gif"/></li>
+              <li>Html (and CSS maybe idk) <iframe width=400 height=200 loading="lazy" src="https://kyky5435.github.io/FlavorlessProject/"/></li>
+          </ul></li>
+      </ul>
+  </body>
+</html>
